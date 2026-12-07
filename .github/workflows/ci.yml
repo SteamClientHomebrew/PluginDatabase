@@ -36,12 +36,19 @@ jobs:
       - name: Determine changed plugins
         id: changed-plugins
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
         run: |
           set -euo pipefail
 
           zero_sha="0000000000000000000000000000000000000000"
+
+          last_good=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          if [[ -n "$last_good" ]] && git cat-file -e "$last_good" 2>/dev/null; then
+            BEFORE="$last_good"
+          fi
 
           if [[ "${{ github.event_name }}" != "push" ]]; then
             echo "Not a push event; building all plugins."
