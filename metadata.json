@@ -126,7 +126,7 @@
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "bca6204514f25f3ced64ab146beb9f53aa4c66b1",
+    "commitId": "aa6c0bd935370df425e3677108caca5ad73b0e61",
     "format": "loose"
   },
   {
@@ -176,8 +176,9 @@
   },
   {
     "id": "749950a94c53e3ef11bc77358a23c916cb44f4f5",
-    "commitId": "56678fd10dba9826d34fcf8e6630fe1c099360e1",
-    "format": "loose"
+    "commitId": "e531fe04b56c3c491fa6209bca6c090961aab977",
+    "format": "star",
+    "pluginId": "steam-taskbar-progress"
   },
   {
     "id": "a8d02beed07d8567ecd3a2f84b1ced3dbf7b0506",
