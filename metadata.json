@@ -121,8 +121,9 @@
   },
   {
     "id": "e73371b61eef68019413475b7642ecc37e53bbbd",
-    "commitId": "600e00f66bf2dc84093c7af47624e563b177c827",
-    "format": "loose"
+    "commitId": "9e57508d7fdb39a3deb21dca050d71d4fb4595a7",
+    "format": "star",
+    "pluginId": "size-on-disk"
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
