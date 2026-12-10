@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/rakanrkk.auto-immediate-updates"]
+	path = plugins/rakanrkk.auto-immediate-updates
+	url = https://github.com/Rakanrkk/steam-auto-immediate-updates
