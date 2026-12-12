@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/steam-ai-disclosure-filter"]
+	path = plugins/steam-ai-disclosure-filter
+	url = https://github.com/ZaneDragonBorn/steam-ai-disclosure-filter.git
