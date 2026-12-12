@@ -109,3 +109,7 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/remoteplayforever"]
+	path = plugins/remoteplayforever
+	url = https://github.com/omarkhwj/remoteplayforever.git
+	branch = millennium-plugin
