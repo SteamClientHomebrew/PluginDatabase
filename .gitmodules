@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/family-library-tools"]
+	path = plugins/family-library-tools
+	url = https://github.com/tinkerbell-prog/family-library-tools-for-steam-millennium
