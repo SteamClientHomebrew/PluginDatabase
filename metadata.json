@@ -6,7 +6,7 @@
   },
   {
     "id": "3dc714a7c1b13331bd0b9d13da3677f6e8ed6a64",
-    "commitId": "2616e8898ee3e5b8151d35c55f51c73a644eee01",
+    "commitId": "e290bc5dd01d59cb2014db2274f9359f7609cd38",
     "format": "loose"
   },
   {
@@ -66,7 +66,7 @@
   },
   {
     "id": "a0f319c49e93d7bba258b5ed96c858bdb57d8ad2",
-    "commitId": "d5704cd3a94642f67c29bd4ed4b19d6da4b02290",
+    "commitId": "7247bdd57fae688decfcc7ce0b0a57a5fc8a13dd",
     "format": "loose"
   },
   {
@@ -121,12 +121,13 @@
   },
   {
     "id": "e73371b61eef68019413475b7642ecc37e53bbbd",
-    "commitId": "600e00f66bf2dc84093c7af47624e563b177c827",
-    "format": "loose"
+    "commitId": "9e57508d7fdb39a3deb21dca050d71d4fb4595a7",
+    "format": "star",
+    "pluginId": "size-on-disk"
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "bca6204514f25f3ced64ab146beb9f53aa4c66b1",
+    "commitId": "85ada517e43fb4e597cf7852ef7e3201dbf28a9a",
     "format": "loose"
   },
   {
@@ -146,7 +147,7 @@
   },
   {
     "id": "2519c8a9fc979627a214a78ad642ae5d5723216f",
-    "commitId": "3be3c47ec244d722393be79a6868c35688672c22",
+    "commitId": "0f4acb60b674f571608fee971e5c58b5fd0f1cc5",
     "format": "loose"
   },
   {
@@ -176,8 +177,9 @@
   },
   {
     "id": "749950a94c53e3ef11bc77358a23c916cb44f4f5",
-    "commitId": "56678fd10dba9826d34fcf8e6630fe1c099360e1",
-    "format": "loose"
+    "commitId": "e531fe04b56c3c491fa6209bca6c090961aab977",
+    "format": "star",
+    "pluginId": "steam-taskbar-progress"
   },
   {
     "id": "a8d02beed07d8567ecd3a2f84b1ced3dbf7b0506",
