@@ -6,7 +6,7 @@
   },
   {
     "id": "3dc714a7c1b13331bd0b9d13da3677f6e8ed6a64",
-    "commitId": "e290bc5dd01d59cb2014db2274f9359f7609cd38",
+    "commitId": "7fb8c312438396b409823d0ad79bc0cf6797faf8",
     "format": "loose"
   },
   {
@@ -127,7 +127,7 @@
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "df161ab3cc7069fbe6dddb444c7cbc6612999d04",
+    "commitId": "85ada517e43fb4e597cf7852ef7e3201dbf28a9a",
     "format": "loose"
   },
   {
@@ -137,8 +137,9 @@
   },
   {
     "id": "70961284c21341e34d5c7b553cadaf2e3b5de9d6",
-    "commitId": "bfa3e1d5f9afbec324be8e6d5f394e74d170a167",
-    "format": "loose"
+    "commitId": "3c0801f84037d315babb380c243e0923cf2dc347",
+    "format": "star",
+    "pluginId": "steam-change-window-params"
   },
   {
     "id": "a8f305c0bcdbe3b7fd473d2f59c4e8b8b067c648",
