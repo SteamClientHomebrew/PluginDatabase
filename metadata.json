@@ -137,8 +137,9 @@
   },
   {
     "id": "70961284c21341e34d5c7b553cadaf2e3b5de9d6",
-    "commitId": "bfa3e1d5f9afbec324be8e6d5f394e74d170a167",
-    "format": "loose"
+    "commitId": "3c0801f84037d315babb380c243e0923cf2dc347",
+    "format": "star",
+    "pluginId": "steam-change-window-params"
   },
   {
     "id": "a8f305c0bcdbe3b7fd473d2f59c4e8b8b067c648",
