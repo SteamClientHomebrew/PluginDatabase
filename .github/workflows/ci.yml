@@ -133,10 +133,14 @@ jobs:
             echo "format=loose" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
           node-version: "20"
+          cache: pnpm
 
       - name: Set up SSH
         uses: webfactory/ssh-agent@v0.9.0
@@ -151,9 +155,6 @@ jobs:
         with:
           name: build-scripts
           path: scripts/build/
-
-      - name: Install pnpm
-        run: npm install -g pnpm
 
       - name: Install starlight
         if: steps.format.outputs.format == 'star'
