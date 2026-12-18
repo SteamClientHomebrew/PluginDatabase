@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/fake-play"]
+	path = plugins/fake-play
+	url = https://github.com/filispeen/steam-fake-play
