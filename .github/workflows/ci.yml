@@ -133,16 +133,10 @@ jobs:
             echo "format=loose" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
           node-version: "20"
-          cache: pnpm
 
       - name: Set up SSH
         uses: webfactory/ssh-agent@v0.9.0
@@ -160,7 +154,10 @@ jobs:
 
       - name: Install starlight
         if: steps.format.outputs.format == 'star'
-        run: pnpm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
+        run: npm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
+
+      - name: Install pnpm
+        run: npm install -g pnpm
 
       - name: Install Dependencies
         run: |
