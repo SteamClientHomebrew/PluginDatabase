@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/fps-overlay-plus"]
+	path = plugins/fps-overlay-plus
+	url = https://github.com/zxckurayami/FPSOverlayPlus.git
