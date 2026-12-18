@@ -109,3 +109,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/achievement-styles"]
+	path = plugins/achievement-styles
+	url = https://github.com/lokalizator-repo/Achievement-Styles.git
