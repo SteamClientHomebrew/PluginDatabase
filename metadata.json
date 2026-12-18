@@ -75,6 +75,12 @@
     "format": "loose"
   },
   {
+    "id": "adcd1b8e2096d403ec421e2063e5b91cf21ce3a4",
+    "commitId": "0212a8fc05fd6f8dfe831afb4623613bbf477915",
+    "format": "star",
+    "pluginId": "launch.options.shortcut"
+  },
+  {
     "id": "ee88f1c520050f2f1320357fe535aa4045d9038e",
     "commitId": "80082ced08186ceeca7ab9fdcd388fe632b8c633",
     "format": "loose"
