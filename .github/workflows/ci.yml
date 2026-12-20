@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: ci-build
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   prepare:
@@ -36,12 +36,19 @@ jobs:
       - name: Determine changed plugins
         id: changed-plugins
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
         run: |
           set -euo pipefail
 
           zero_sha="0000000000000000000000000000000000000000"
+
+          last_good=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' 2>/dev/null || true)
+          if [[ -n "$last_good" ]] && git cat-file -e "$last_good" 2>/dev/null; then
+            BEFORE="$last_good"
+          fi
 
           if [[ "${{ github.event_name }}" != "push" ]]; then
             echo "Not a push event; building all plugins."
@@ -76,7 +83,7 @@ jobs:
           CHANGED_PLUGINS: ${{ steps.changed-plugins.outputs.changed-plugins }}
         run: |
           sudo bash ./scripts/_gen_metadata.sh
-          sudo -E bash ./scripts/_submodules.sh > submodules.json
+          sudo bash ./scripts/_submodules.sh "$APPLY_FILTER" "$CHANGED_PLUGINS" > submodules.json
           cat submodules.json
 
           echo "submodule-matrix=$(cat submodules.json)" >> $GITHUB_OUTPUT
@@ -113,6 +120,19 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
+      - name: Detect plugin format
+        id: format
+        env:
+          DEFAULT_STARLIGHT_VERSION: ${{ vars.STARLIGHT_VERSION }}
+        run: |
+          if [ -f millennium.toml ]; then
+            echo "format=star" >> "$GITHUB_OUTPUT"
+            pinned=$(grep -A10 '^\[compiler\]' millennium.toml | grep '^starlight_version' | head -1 | sed -E 's/^starlight_version[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/')
+            echo "starlight_version=${pinned:-$DEFAULT_STARLIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+          else
+            echo "format=loose" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Node.js
         uses: actions/setup-node@v2
         with:
@@ -132,16 +152,21 @@ jobs:
           name: build-scripts
           path: scripts/build/
 
+      - name: Install starlight
+        if: steps.format.outputs.format == 'star'
+        run: npm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
+
       - name: Install pnpm
         run: npm install -g pnpm
 
       - name: Install Dependencies
         run: |
-          pnpm install
+          pnpm install || pnpm install --dangerously-allow-all-builds
         env:
           NODE_ENV: production
 
       - name: Build Plugin
+        if: steps.format.outputs.format != 'star'
         run: |
           pnpm run build
         env:
@@ -150,6 +175,12 @@ jobs:
       - name: Prepare Distribution Files
         id: prepare-distribution
         run: bash ./scripts/build/prepare-dist.sh --silent
+
+      - name: Sign star artifact
+        if: steps.format.outputs.format == 'star'
+        run: starlight sign dist/*.star
+        env:
+          STARLIGHT_SIGNING_KEY: ${{ secrets.STARLIGHT_SIGNING_KEY }}
 
       - name: Upload to server
         run: bash ./scripts/build/upload-dist.sh ${{ env.PLUGIN_NAME }}
