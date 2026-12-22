@@ -115,3 +115,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/steam-native-notifications"]
+	path = plugins/steam-native-notifications
+	url = https://github.com/tyvsmith/steam-native-notifications
