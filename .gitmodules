@@ -115,3 +115,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/clean-feed"]
+	path = plugins/clean-feed
+	url = https://github.com/verg1l0/clean-feed
