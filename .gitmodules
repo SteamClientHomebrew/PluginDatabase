@@ -115,3 +115,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/steam-pinyin-search"]
+	path = plugins/steam-pinyin-search
+	url = https://github.com/simonheard/steam-pinyin-search.git
