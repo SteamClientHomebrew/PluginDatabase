@@ -65,6 +65,12 @@
     "format": "loose"
   },
   {
+    "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
+    "commitId": "6256ec93dfc07aece4ef8b87ad9cc8fc575e1ce3",
+    "format": "star",
+    "pluginId": "com.bamboofury.game-theme-song"
+  },
+  {
     "id": "a0f319c49e93d7bba258b5ed96c858bdb57d8ad2",
     "commitId": "e68498469ed4261d75b94cc296c2c20896d19b88",
     "format": "loose"
