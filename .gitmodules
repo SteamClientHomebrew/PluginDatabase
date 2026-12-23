@@ -115,3 +115,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/achievement-insights"]
+	path = plugins/achievement-insights
+	url = https://github.com/BorjaOuterelo/achievement-insights
