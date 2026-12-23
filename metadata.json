@@ -1,5 +1,11 @@
 [
   {
+    "id": "e0c2bd7fc690f0904b458372dff88d00072b4798",
+    "commitId": "c27c28d87170cbae8c46724af91d8fa690dd9105",
+    "format": "star",
+    "pluginId": "Custom-buttons"
+  },
+  {
     "id": "af2b8c89d682dce4d38b1c3a54cff28571f044d0",
     "commitId": "01f10fdaee913393d3c8379793cabc1953bc3c06",
     "format": "loose"
