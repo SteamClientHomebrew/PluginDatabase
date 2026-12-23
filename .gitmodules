@@ -112,6 +112,3 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
-[submodule "plugins/ai-generated-content-disclosure-shortcut"]
-	path = plugins/ai-generated-content-disclosure-shortcut
-	url = git@github.com:UnculturedHack/PluginDatabase.git
