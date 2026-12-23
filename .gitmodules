@@ -115,3 +115,6 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/Custom-buttons"]
+	path = plugins/Custom-buttons
+	url = https://github.com/diemonic1/Custom-buttons
