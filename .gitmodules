@@ -118,3 +118,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/achievement-styles"]
+	path = plugins/achievement-styles
+	url = https://github.com/lokalizator-repo/Achievement-Styles.git
