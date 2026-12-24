@@ -106,9 +106,18 @@
 [submodule "plugins/recent-chats"]
 	path = plugins/recent-chats
 	url = https://github.com/Alex979/Steam-Recent-Chats-plugin
+[submodule "plugins/game-theme-song"]
+	path = plugins/game-theme-song
+	url = https://github.com/BambooFury/Game-Theme-Song
+[submodule "plugins/launch-options-shortcut"]
+	path = plugins/launch-options-shortcut
+	url = https://github.com/mdadamson/steam-launch-args-shortcut.git
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
 [submodule "plugins/achievement-translator"]
 	path = plugins/achievement-translator
 	url = https://github.com/SaiyajinK/Achievement-Translator-for-Steam.git
+[submodule "plugins/Custom-buttons"]
+	path = plugins/Custom-buttons
+	url = https://github.com/diemonic1/Custom-buttons

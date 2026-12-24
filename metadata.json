@@ -1,17 +1,23 @@
 [
   {
+    "id": "e0c2bd7fc690f0904b458372dff88d00072b4798",
+    "commitId": "c27c28d87170cbae8c46724af91d8fa690dd9105",
+    "format": "star",
+    "pluginId": "Custom-buttons"
+  },
+  {
     "id": "af2b8c89d682dce4d38b1c3a54cff28571f044d0",
     "commitId": "01f10fdaee913393d3c8379793cabc1953bc3c06",
     "format": "loose"
   },
   {
     "id": "3dc714a7c1b13331bd0b9d13da3677f6e8ed6a64",
-    "commitId": "dbce337c1e847021d8007f11d385254526e96766",
+    "commitId": "7fb8c312438396b409823d0ad79bc0cf6797faf8",
     "format": "loose"
   },
   {
     "id": "e078a596f3ce1e43188ce27815e6fe905620fa89",
-    "commitId": "f24a9eeeac350bf6ede9baa4af289e9d4d1cedef",
+    "commitId": "bd99fd9e22e25dc4c41eda2958420b48e6154325",
     "format": "loose"
   },
   {
@@ -65,14 +71,26 @@
     "format": "loose"
   },
   {
+    "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
+    "commitId": "6256ec93dfc07aece4ef8b87ad9cc8fc575e1ce3",
+    "format": "star",
+    "pluginId": "com.bamboofury.game-theme-song"
+  },
+  {
     "id": "a0f319c49e93d7bba258b5ed96c858bdb57d8ad2",
-    "commitId": "47fb9dcb58478e2f72e37a617d90b3e8645ee331",
+    "commitId": "e68498469ed4261d75b94cc296c2c20896d19b88",
     "format": "loose"
   },
   {
     "id": "f685622bace6c63a70a24265f72fabd32aa497b5",
-    "commitId": "7decc0a06bb26b365a779c9d1a85195834c940e1",
+    "commitId": "845f1e91425978208b6570b29c314873db05e636",
     "format": "loose"
+  },
+  {
+    "id": "adcd1b8e2096d403ec421e2063e5b91cf21ce3a4",
+    "commitId": "0212a8fc05fd6f8dfe831afb4623613bbf477915",
+    "format": "star",
+    "pluginId": "launch.options.shortcut"
   },
   {
     "id": "ee88f1c520050f2f1320357fe535aa4045d9038e",
@@ -121,12 +139,13 @@
   },
   {
     "id": "e73371b61eef68019413475b7642ecc37e53bbbd",
-    "commitId": "600e00f66bf2dc84093c7af47624e563b177c827",
-    "format": "loose"
+    "commitId": "5675548f9309d5652a6e34ffa69b726cea32ebf9",
+    "format": "star",
+    "pluginId": "size-on-disk"
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "4995906a521aa6b4d1c138e19d6f90ec1cfa4274",
+    "commitId": "14c64ebfa948924b0a4f4e813e0446444990a80f",
     "format": "loose"
   },
   {
@@ -136,8 +155,9 @@
   },
   {
     "id": "70961284c21341e34d5c7b553cadaf2e3b5de9d6",
-    "commitId": "bfa3e1d5f9afbec324be8e6d5f394e74d170a167",
-    "format": "loose"
+    "commitId": "3c0801f84037d315babb380c243e0923cf2dc347",
+    "format": "star",
+    "pluginId": "steam-change-window-params"
   },
   {
     "id": "a8f305c0bcdbe3b7fd473d2f59c4e8b8b067c648",
@@ -146,7 +166,7 @@
   },
   {
     "id": "2519c8a9fc979627a214a78ad642ae5d5723216f",
-    "commitId": "3be3c47ec244d722393be79a6868c35688672c22",
+    "commitId": "0f4acb60b674f571608fee971e5c58b5fd0f1cc5",
     "format": "loose"
   },
   {
@@ -176,8 +196,9 @@
   },
   {
     "id": "749950a94c53e3ef11bc77358a23c916cb44f4f5",
-    "commitId": "56678fd10dba9826d34fcf8e6630fe1c099360e1",
-    "format": "loose"
+    "commitId": "e531fe04b56c3c491fa6209bca6c090961aab977",
+    "format": "star",
+    "pluginId": "steam-taskbar-progress"
   },
   {
     "id": "a8d02beed07d8567ecd3a2f84b1ced3dbf7b0506",
