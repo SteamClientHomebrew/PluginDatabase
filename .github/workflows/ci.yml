@@ -157,11 +157,9 @@ jobs:
         run: npm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
 
       - name: Install pnpm
-        if: steps.format.outputs.format != 'star'
         run: npm install -g pnpm
 
       - name: Install Dependencies
-        if: steps.format.outputs.format != 'star'
         run: |
           pnpm install || pnpm install --dangerously-allow-all-builds
         env:
