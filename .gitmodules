@@ -118,3 +118,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/brew-hub"]
+	path = plugins/brew-hub
+	url = https://github.com/madmaxgrey/BrewHub
