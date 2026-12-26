@@ -118,3 +118,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/quartz-player-count"]
+	path = plugins/quartz-player-count
+	url = https://github.com/Kkthnx/QuartzPlayerCount
