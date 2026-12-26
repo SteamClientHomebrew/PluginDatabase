@@ -118,3 +118,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/console-boot-splash"]
+	path = plugins/console-boot-splash
+	url = https://github.com/katanashadow/console-boot-splash
