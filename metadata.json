@@ -1,7 +1,13 @@
 [
   {
+    "id": "e0c2bd7fc690f0904b458372dff88d00072b4798",
+    "commitId": "f43778f273e7385d7e11f605fe90f8ec55b4073f",
+    "format": "star",
+    "pluginId": "Custom-buttons"
+  },
+  {
     "id": "af2b8c89d682dce4d38b1c3a54cff28571f044d0",
-    "commitId": "01f10fdaee913393d3c8379793cabc1953bc3c06",
+    "commitId": "48a7554379548f4d4d75aebd742d372a9c538c1c",
     "format": "loose"
   },
   {
@@ -16,7 +22,7 @@
   },
   {
     "id": "13f2dcc363c8afc41a42ba5df62aef06db1cc600",
-    "commitId": "582147fb1c7f1e471d1b377d200aaaf4af239723",
+    "commitId": "6b0e09d0d0e2fe808e5a135fe744ffde355553a2",
     "format": "loose"
   },
   {
@@ -46,7 +52,7 @@
   },
   {
     "id": "f73f8fd41cdda33a5dbfd5ef37a0801f044a24b0",
-    "commitId": "586a34da0c0c8cce1883c6d97b3208ae2eb1037b",
+    "commitId": "ab4965abb5df8ee7f31c81f7a62fd66fb4337a6a",
     "format": "loose"
   },
   {
@@ -66,13 +72,13 @@
   },
   {
     "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
-    "commitId": "6256ec93dfc07aece4ef8b87ad9cc8fc575e1ce3",
+    "commitId": "409f53b43b15b1667fe7092f847d8116ed74b3c3",
     "format": "star",
     "pluginId": "com.bamboofury.game-theme-song"
   },
   {
     "id": "a0f319c49e93d7bba258b5ed96c858bdb57d8ad2",
-    "commitId": "e68498469ed4261d75b94cc296c2c20896d19b88",
+    "commitId": "7f610867157b9dcf45477fefcae87d87f0a0277f",
     "format": "loose"
   },
   {
