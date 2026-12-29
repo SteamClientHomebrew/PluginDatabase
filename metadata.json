@@ -71,6 +71,12 @@
     "format": "loose"
   },
   {
+    "id": "f7733fa24f4546f92ec0969fc26a9da45e264262",
+    "commitId": "c1cd72f1705183f6e214a63eb0d541ea40085536",
+    "format": "star",
+    "pluginId": "steam-icon-reload"
+  },
+  {
     "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
     "commitId": "409f53b43b15b1667fe7092f847d8116ed74b3c3",
     "format": "star",
