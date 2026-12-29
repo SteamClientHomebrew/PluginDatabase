@@ -118,3 +118,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/igdb-time-to-beat"]
+	path = plugins/igdb-time-to-beat
+	url = https://github.com/alaskaquefalta/millennium-igdb-time-to-beat
