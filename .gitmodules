@@ -115,6 +115,9 @@
 [submodule "plugins/steam-proton-universal"]
 	path = plugins/steam-proton-universal
 	url = https://github.com/BlafKing/steam-proton-universal
+[submodule "plugins/game-icons-reload"]
+	path = plugins/game-icons-reload
+	url = https://github.com/mbahri-dev/steam-game-icons-reload.git
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
