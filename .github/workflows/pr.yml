@@ -113,9 +113,13 @@ jobs:
 
       - name: Detect plugin format
         id: format
+        env:
+          DEFAULT_STARLIGHT_VERSION: ${{ vars.STARLIGHT_VERSION }}
         run: |
           if [ -f millennium.toml ]; then
             echo "format=star" >> "$GITHUB_OUTPUT"
+            pinned=$(grep -A10 '^\[compiler\]' millennium.toml | grep '^starlight_version' | head -1 | sed -E 's/^starlight_version[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/')
+            echo "starlight_version=${pinned:-$DEFAULT_STARLIGHT_VERSION}" >> "$GITHUB_OUTPUT"
           else
             echo "format=loose" >> "$GITHUB_OUTPUT"
           fi
@@ -133,7 +137,7 @@ jobs:
 
       - name: Install starlight
         if: steps.format.outputs.format == 'star'
-        run: npm install -g @steambrew/starlight@${{ vars.STARLIGHT_VERSION }}
+        run: npm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
 
       - name: Install pnpm
         if: steps.format.outputs.format != 'star'
