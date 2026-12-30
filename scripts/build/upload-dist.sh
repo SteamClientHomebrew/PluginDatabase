@@ -1,33 +1,29 @@
 #!/bin/bash
-echo "::group::Upload"
+set -euo pipefail
 
-PLUGIN_NAME=$1
+id=$1
+format=$2
+release_dir=$3
 
-cd dist
-
-star_files=(*.star)
-if [ -e "${star_files[0]}" ]; then
-  star_file="${star_files[0]}"
-
-  id=$(jq -r '.id' metadata.json) || { echo "::error::Failed to extract id from metadata.json"; exit 1; }
-
-  echo "Uploading star plugin with id $id"
-  scp "$star_file" ubuntu@"$SSH_HOST":~/net/storage/steambrew/plugins/"$id.star" || { echo "::error::Failed to upload plugin to server"; exit 1; }
-  echo "Successfully uploaded plugin."
-
-  echo "::endgroup::"
-  exit 0
+if [[ ! "$id" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "::error::Invalid plugin id '$id'"
+  exit 1
 fi
 
-echo "Building plugin archive..."
-zip -r "$PLUGIN_NAME.zip" .
-echo "Successfully built plugin."
+case "$format" in
+  star) extension="star" ;;
+  loose) extension="zip" ;;
+  *) echo "::error::Unknown plugin format '$format'"; exit 1 ;;
+esac
 
-id=$(jq -r '.id' "$PLUGIN_NAME"/metadata.json) || { echo "::error::Failed to extract id from $PLUGIN_NAME/metadata.json"; exit 1; }
+file="$release_dir/$id.$extension"
+if [[ ! -f "$file" || -L "$file" ]]; then
+  echo "::error::$id.$extension is missing from the build artifact"
+  exit 1
+fi
 
-echo "Uploading plugin with id $id"
-scp "$PLUGIN_NAME.zip" ubuntu@"$SSH_HOST":~/net/storage/steambrew/plugins/"$id.zip" || { echo "::error::Failed to upload plugin to server"; exit 1; }
+echo "::group::Upload"
+echo "Uploading $format plugin with id $id"
+scp "$file" ubuntu@"$SSH_HOST":~/net/storage/steambrew/plugins/"$id.$extension" || { echo "::error::Failed to upload plugin to server"; exit 1; }
 echo "Successfully uploaded plugin."
-rm "$PLUGIN_NAME.zip"
-
 echo "::endgroup::"
