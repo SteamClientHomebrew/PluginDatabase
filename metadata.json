@@ -36,6 +36,12 @@
     "format": "loose"
   },
   {
+    "id": "d3ca7eede779a2730716a5fe95e6004a8f9fdcdd",
+    "commitId": "d35e42e8a2229697a0e2223f8dc20d8ab9e59e5a",
+    "format": "star",
+    "pluginId": "brew-hub"
+  },
+  {
     "id": "1013755aa494359031294639cb7e559a8a6c330e",
     "commitId": "7e484ddb86ad4160d92106c2ad9a3e95faa97627",
     "format": "loose"
@@ -151,7 +157,7 @@
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "14c64ebfa948924b0a4f4e813e0446444990a80f",
+    "commitId": "38f6130110751dec6d61f6ba5e7ddc6061f336b3",
     "format": "loose"
   },
   {
