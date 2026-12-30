@@ -26,6 +26,12 @@
     "format": "loose"
   },
   {
+    "id": "5a11bbbbc909a6e8e0274ea6b87aefe68265a1b5",
+    "commitId": "64f2d62722f5d2e68d91ee5b86e40917d1c685d1",
+    "format": "star",
+    "pluginId": "achievement-translator"
+  },
+  {
     "id": "23c7ecc10605f2134e748cf3592bee0b29da1a4b",
     "commitId": "084d32b5947103aa36fec083db78b51fd80edd3b",
     "format": "loose"
