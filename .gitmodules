@@ -121,3 +121,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/backloggd-for-millennium"]
+	path = plugins/backloggd-for-millennium
+	url = https://github.com/ceeprus/backloggd-for-millennium
