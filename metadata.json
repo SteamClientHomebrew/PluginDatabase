@@ -1,13 +1,13 @@
 [
   {
     "id": "e0c2bd7fc690f0904b458372dff88d00072b4798",
-    "commitId": "c27c28d87170cbae8c46724af91d8fa690dd9105",
+    "commitId": "f43778f273e7385d7e11f605fe90f8ec55b4073f",
     "format": "star",
     "pluginId": "Custom-buttons"
   },
   {
     "id": "af2b8c89d682dce4d38b1c3a54cff28571f044d0",
-    "commitId": "01f10fdaee913393d3c8379793cabc1953bc3c06",
+    "commitId": "48a7554379548f4d4d75aebd742d372a9c538c1c",
     "format": "loose"
   },
   {
@@ -22,7 +22,7 @@
   },
   {
     "id": "13f2dcc363c8afc41a42ba5df62aef06db1cc600",
-    "commitId": "582147fb1c7f1e471d1b377d200aaaf4af239723",
+    "commitId": "6b0e09d0d0e2fe808e5a135fe744ffde355553a2",
     "format": "loose"
   },
   {
@@ -34,6 +34,12 @@
     "id": "dc691b7d877b297f38fcf51d9566fc05465b1412",
     "commitId": "01471375c1ea2b57244a206edea73c3e322d2634",
     "format": "loose"
+  },
+  {
+    "id": "d3ca7eede779a2730716a5fe95e6004a8f9fdcdd",
+    "commitId": "d35e42e8a2229697a0e2223f8dc20d8ab9e59e5a",
+    "format": "star",
+    "pluginId": "brew-hub"
   },
   {
     "id": "1013755aa494359031294639cb7e559a8a6c330e",
@@ -52,7 +58,7 @@
   },
   {
     "id": "f73f8fd41cdda33a5dbfd5ef37a0801f044a24b0",
-    "commitId": "586a34da0c0c8cce1883c6d97b3208ae2eb1037b",
+    "commitId": "ab4965abb5df8ee7f31c81f7a62fd66fb4337a6a",
     "format": "loose"
   },
   {
@@ -71,14 +77,20 @@
     "format": "loose"
   },
   {
+    "id": "f7733fa24f4546f92ec0969fc26a9da45e264262",
+    "commitId": "c1cd72f1705183f6e214a63eb0d541ea40085536",
+    "format": "star",
+    "pluginId": "steam-icon-reload"
+  },
+  {
     "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
-    "commitId": "6256ec93dfc07aece4ef8b87ad9cc8fc575e1ce3",
+    "commitId": "409f53b43b15b1667fe7092f847d8116ed74b3c3",
     "format": "star",
     "pluginId": "com.bamboofury.game-theme-song"
   },
   {
     "id": "a0f319c49e93d7bba258b5ed96c858bdb57d8ad2",
-    "commitId": "e68498469ed4261d75b94cc296c2c20896d19b88",
+    "commitId": "7f610867157b9dcf45477fefcae87d87f0a0277f",
     "format": "loose"
   },
   {
@@ -88,7 +100,7 @@
   },
   {
     "id": "adcd1b8e2096d403ec421e2063e5b91cf21ce3a4",
-    "commitId": "0212a8fc05fd6f8dfe831afb4623613bbf477915",
+    "commitId": "ec4fabe04511db2d1cd1f4a83b988071f6cc3596",
     "format": "star",
     "pluginId": "launch.options.shortcut"
   },
@@ -145,7 +157,7 @@
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "14c64ebfa948924b0a4f4e813e0446444990a80f",
+    "commitId": "38f6130110751dec6d61f6ba5e7ddc6061f336b3",
     "format": "loose"
   },
   {

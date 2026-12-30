@@ -1,4 +1,7 @@
 #!/bin/bash
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/build/get-plugin-id.sh"
+
 submodules=()
 
 apply_filter="${1:-${APPLY_FILTER:-false}}"
@@ -17,7 +20,10 @@ while read -r line; do
         owner=$(echo "$url" | sed -E 's|https://github.com/([^/]+)/.*|\1|')
         repo=$(echo "$url" | sed -E 's|https://github.com/[^/]+/([^/]+).*|\1|' | sed 's/.git$//')
         
-        submodules+=("{\"repository\": \"$owner/$repo\", \"sha\": \"$sha\"}")
+        id=$(get_plugin_id "$name")
+        [[ -f "$name/millennium.toml" ]] && format="star" || format="loose"
+
+        submodules+=("{\"repository\": \"$owner/$repo\", \"sha\": \"$sha\", \"id\": \"$id\", \"format\": \"$format\"}")
     fi
 done < <(git submodule)
 
