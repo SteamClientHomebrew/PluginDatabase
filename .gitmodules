@@ -121,3 +121,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/steam-3d-library"]
+	path = plugins/steam-3d-library
+	url = https://github.com/osam2/steam-3d-library
