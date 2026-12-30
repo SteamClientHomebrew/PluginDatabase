@@ -106,6 +106,9 @@
 [submodule "plugins/recent-chats"]
 	path = plugins/recent-chats
 	url = https://github.com/Alex979/Steam-Recent-Chats-plugin
+[submodule "plugins/ai-generated-content-disclosure-shortcut"]
+	path = plugins/ai-generated-content-disclosure-shortcut
+	url = https://github.com/UnculturedHack/steam-ai-generated-content-disclosure-shortcut.git
 [submodule "plugins/game-theme-song"]
 	path = plugins/game-theme-song
 	url = https://github.com/BambooFury/Game-Theme-Song
