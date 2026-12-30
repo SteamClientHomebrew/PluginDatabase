@@ -121,3 +121,6 @@
 [submodule "plugins/Custom-buttons"]
 	path = plugins/Custom-buttons
 	url = https://github.com/diemonic1/Custom-buttons
+[submodule "plugins/steam-try"]
+	path = plugins/steam-try
+	url = https://github.com/kspinfps/millennium-steam-try
