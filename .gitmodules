@@ -127,3 +127,6 @@
 [submodule "plugins/brew-hub"]
 	path = plugins/brew-hub
 	url = https://github.com/madmaxgrey/BrewHub
+[submodule "plugins/steam-compatibility-checker"]
+	path = plugins/steam-compatibility-checker
+	url = https://github.com/MatthiasMaj/steam-compatibility-checker-millennium
