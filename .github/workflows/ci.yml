@@ -10,9 +10,15 @@ concurrency:
   group: ci-build
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true)
 
     outputs:
@@ -25,13 +31,6 @@ jobs:
           submodules: recursive
           persist-credentials: true
           fetch-depth: 0
-
-      - name: Upload Build Scripts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-scripts
-          path: scripts/build/
-          retention-days: 1
 
       - name: Determine changed plugins
         id: changed-plugins
@@ -102,94 +101,20 @@ jobs:
             echo "::debug::No changes to commit."
           fi
 
-  make:
+  release:
     needs: prepare
     if: needs.prepare.outputs.has-submodules == 'true'
-    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.prepare.outputs.submodule-matrix) }}
-    name: Build (${{ matrix.submodules.repository }})
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ matrix.submodules.repository }}
-          ref: ${{ matrix.submodules.sha }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
-          submodules: recursive
-
-      - name: Detect plugin format
-        id: format
-        env:
-          DEFAULT_STARLIGHT_VERSION: ${{ vars.STARLIGHT_VERSION }}
-        run: |
-          if [ -f millennium.toml ]; then
-            echo "format=star" >> "$GITHUB_OUTPUT"
-            pinned=$(grep -A10 '^\[compiler\]' millennium.toml | grep '^starlight_version' | head -1 | sed -E 's/^starlight_version[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/')
-            echo "starlight_version=${pinned:-$DEFAULT_STARLIGHT_VERSION}" >> "$GITHUB_OUTPUT"
-          else
-            echo "format=loose" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: "20"
-
-      - name: Set up SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - name: Add server to known hosts
-        run: ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
-
-      - name: Download Build Scripts
-        uses: actions/download-artifact@v4
-        with:
-          name: build-scripts
-          path: scripts/build/
-
-      - name: Install starlight
-        if: steps.format.outputs.format == 'star'
-        run: npm install -g @steambrew/starlight@${{ steps.format.outputs.starlight_version }}
-
-      - name: Install pnpm
-        run: npm install -g pnpm
-
-      - name: Install Dependencies
-        run: |
-          pnpm install || pnpm install --dangerously-allow-all-builds
-        env:
-          NODE_ENV: production
-
-      - name: Build Plugin
-        if: steps.format.outputs.format != 'star'
-        run: |
-          pnpm run build
-        env:
-          NODE_ENV: production
-
-      - name: Prepare Distribution Files
-        id: prepare-distribution
-        run: bash ./scripts/build/prepare-dist.sh --silent
-
-      - name: Sign star artifact
-        if: steps.format.outputs.format == 'star'
-        run: starlight sign dist/*.star
-        env:
-          STARLIGHT_SIGNING_KEY: ${{ secrets.STARLIGHT_SIGNING_KEY }}
-
-      - name: Upload to server
-        run: bash ./scripts/build/upload-dist.sh ${{ env.PLUGIN_NAME }}
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-
-      - name: Upload Plugin Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.PLUGIN_NAME }}
-          include-hidden-files: true
-          path: dist/
+    name: Release (${{ matrix.submodules.repository }})
+    uses: ./.github/workflows/release-plugin.yml
+    with:
+      repository: ${{ matrix.submodules.repository }}
+      sha: ${{ matrix.submodules.sha }}
+      id: ${{ matrix.submodules.id }}
+      format: ${{ matrix.submodules.format }}
+    secrets:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      STARLIGHT_SIGNING_KEY: ${{ secrets.STARLIGHT_SIGNING_KEY }}

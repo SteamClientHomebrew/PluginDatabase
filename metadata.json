@@ -26,6 +26,12 @@
     "format": "loose"
   },
   {
+    "id": "5a11bbbbc909a6e8e0274ea6b87aefe68265a1b5",
+    "commitId": "64f2d62722f5d2e68d91ee5b86e40917d1c685d1",
+    "format": "star",
+    "pluginId": "achievement-translator"
+  },
+  {
     "id": "23c7ecc10605f2134e748cf3592bee0b29da1a4b",
     "commitId": "084d32b5947103aa36fec083db78b51fd80edd3b",
     "format": "loose"
@@ -34,6 +40,12 @@
     "id": "dc691b7d877b297f38fcf51d9566fc05465b1412",
     "commitId": "01471375c1ea2b57244a206edea73c3e322d2634",
     "format": "loose"
+  },
+  {
+    "id": "d3ca7eede779a2730716a5fe95e6004a8f9fdcdd",
+    "commitId": "d35e42e8a2229697a0e2223f8dc20d8ab9e59e5a",
+    "format": "star",
+    "pluginId": "brew-hub"
   },
   {
     "id": "1013755aa494359031294639cb7e559a8a6c330e",
@@ -69,6 +81,12 @@
     "id": "84b2f76a6f1a5ef88a73145ee8805c1d499121ad",
     "commitId": "a811555dafaef174a98e414098f4725d5ccaaa31",
     "format": "loose"
+  },
+  {
+    "id": "f7733fa24f4546f92ec0969fc26a9da45e264262",
+    "commitId": "c1cd72f1705183f6e214a63eb0d541ea40085536",
+    "format": "star",
+    "pluginId": "steam-icon-reload"
   },
   {
     "id": "0bec13c51fd54744d1b6e8ff1c774d8dd2787815",
@@ -145,7 +163,7 @@
   },
   {
     "id": "3ea0f87035a70a293f4cb16ff99517cb7a6e57b3",
-    "commitId": "14c64ebfa948924b0a4f4e813e0446444990a80f",
+    "commitId": "38f6130110751dec6d61f6ba5e7ddc6061f336b3",
     "format": "loose"
   },
   {
