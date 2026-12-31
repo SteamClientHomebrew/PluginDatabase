@@ -127,3 +127,6 @@
 [submodule "plugins/brew-hub"]
 	path = plugins/brew-hub
 	url = https://github.com/madmaxgrey/BrewHub
+[submodule "plugins/daily-random-theme"]
+	path = plugins/daily-random-theme
+	url = https://github.com/brojllo/daily-random-theme
