@@ -1,0 +1,163 @@
+name: Release Plugin
+
+on:
+  workflow_call:
+    inputs:
+      repository:
+        required: true
+        type: string
+      sha:
+        required: true
+        type: string
+      id:
+        required: true
+        type: string
+      format:
+        required: true
+        type: string
+    secrets:
+      SSH_HOST:
+        required: true
+      SSH_PRIVATE_KEY:
+        required: true
+      STARLIGHT_SIGNING_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repository }}
+          ref: ${{ inputs.sha }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Checkout Build Scripts
+        uses: actions/checkout@v4
+        with:
+          path: .plugin-database
+          sparse-checkout: scripts/build
+          persist-credentials: false
+
+      - name: Set up Build Scripts
+        run: |
+          mkdir -p scripts/build
+          cp .plugin-database/scripts/build/*.sh scripts/build/
+          rm -rf .plugin-database
+
+      - name: Read starlight version
+        id: starlight
+        if: inputs.format == 'star'
+        env:
+          DEFAULT_STARLIGHT_VERSION: ${{ vars.STARLIGHT_VERSION }}
+        run: |
+          pinned=$(grep -A10 '^\[compiler\]' millennium.toml | grep '^starlight_version' | head -1 | sed -E 's/^starlight_version[[:space:]]*=[[:space:]]*"([^"]*)".*/\1/')
+          echo "version=${pinned:-$DEFAULT_STARLIGHT_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20"
+
+      - name: Install starlight
+        if: inputs.format == 'star'
+        env:
+          STARLIGHT_VERSION: ${{ steps.starlight.outputs.version }}
+        run: npm install -g "@steambrew/starlight@$STARLIGHT_VERSION"
+
+      - name: Install pnpm
+        run: npm install -g pnpm
+
+      - name: Install Dependencies
+        run: |
+          pnpm install || pnpm install --dangerously-allow-all-builds
+        env:
+          NODE_ENV: production
+
+      - name: Build Plugin
+        if: inputs.format != 'star'
+        run: |
+          pnpm run build
+        env:
+          NODE_ENV: production
+
+      - name: Prepare Distribution Files
+        run: bash ./scripts/build/prepare-dist.sh --silent
+
+      - name: Package Plugin
+        env:
+          PLUGIN_ID: ${{ inputs.id }}
+          PLUGIN_FORMAT: ${{ inputs.format }}
+        run: bash ./scripts/build/package-dist.sh "$PLUGIN_ID" "$PLUGIN_FORMAT" "$RUNNER_TEMP/release"
+
+      - name: Upload Plugin Artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.id }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/build
+          persist-credentials: false
+
+      - name: Download Plugin Artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: release/
+          merge-multiple: true
+
+      - name: Set up Node.js
+        if: inputs.format == 'star'
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20"
+
+      - name: Install starlight
+        if: inputs.format == 'star'
+        env:
+          STARLIGHT_VERSION: ${{ vars.STARLIGHT_VERSION }}
+        run: npm install -g "@steambrew/starlight@$STARLIGHT_VERSION"
+
+      - name: Sign star artifact
+        if: inputs.format == 'star'
+        env:
+          PLUGIN_ID: ${{ inputs.id }}
+          STARLIGHT_SIGNING_KEY: ${{ secrets.STARLIGHT_SIGNING_KEY }}
+        run: starlight sign "release/$PLUGIN_ID.star"
+
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add server to known hosts
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload to server
+        env:
+          PLUGIN_ID: ${{ inputs.id }}
+          PLUGIN_FORMAT: ${{ inputs.format }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: bash ./scripts/build/upload-dist.sh "$PLUGIN_ID" "$PLUGIN_FORMAT" release
